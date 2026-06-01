@@ -8,24 +8,22 @@ int menu()
 {
     Console.WriteLine("1. Agregar");
     Console.WriteLine("2. Mostrar");
-    Console.WriteLine("3. Salir");
-    try
+    Console.WriteLine("3. Guardar Archivo");
+    Console.WriteLine("4. Salir");
+
+    while (true)
     {
-        for (int i = 0; i == 1; i++)
+        try
         {
-            Console.WriteLine("Digita la opcion: ");
+            Console.Write("Digita la opcion: ");
             int opcion = int.Parse(Console.ReadLine()!);
             return opcion;
-
+        }
+        catch (Exception)
+        {
+            Console.WriteLine("Por favor, introduce un número válido.");
         }
     }
-    catch(Exception ex)
-    {
-        Console.WriteLine($"Ocurrio este error: {ex}");
-        i--;
-    }
-    
-    
 }
 void pedirDatos()
 {
@@ -42,10 +40,22 @@ void pedirDatos()
 
 void mostrarDatos()
 {
-    for(int i = 0; i <10; i++)
+    for (int i = 0; i < 10; i++)
     {
         Console.WriteLine($"{estudiante[i].nombre} | {estudiante[i].carrera} | {estudiante[i].promedio}");
     }
+}
+
+void guardarArchivo()
+{
+    StreamWriter archivo = new StreamWriter("registro.csv");
+    for (int i = 0; i < 10; i++)
+    {
+        archivo.WriteLine(estudiante[i].nombre + ";" + estudiante[i].carrera + ";" + estudiante[i].promedio);
+    }
+
+    archivo.Close();
+    Console.WriteLine("Registro guardado.");
 }
 
 void main()
@@ -69,6 +79,9 @@ void main()
                     mostrarDatos();
                 break;
             case 3:
+                guardarArchivo();
+                break;
+            case 4:
                 Console.WriteLine("Saliendo...");
                 break;
 
@@ -77,7 +90,7 @@ void main()
                 break;
 
         }
-    } while (op != 3 );
+    } while (op != 4);
 }
 
 main();
